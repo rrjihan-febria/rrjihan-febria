@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
+
+        <!-- Layout: header + peta (sudah diperbaiki) -->
+        <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #D198B7;
+            padding: 1px;
+            text-align: center;
+            color: white;
+            flex: 0 0 auto;
+        }
+        header h1 {
+            font-size: 25px;
+            margin: 8px 0;
+        }
+        #map {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+        </style>
+
+        <!-- Koordinat kursor & posisi scale bar -->
+        <style>
+        .ol-mouse-position {
+            top: auto !important;
+            right: auto !important;
+            bottom: 40px !important;
+            left: 8px !important;
+            background: rgba(255,255,255,0.85) !important;
+            color: #333 !important;
+            padding: 2px 8px !important;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .ol-scale-line {
+            left: 48px !important;
+        }
+        </style>
+
+        <title>KIVD WebGIS</title>
+    </head>
+    <body>
+        <header>
+            <h1>SEBARAN KANTOR POLISI WONOSOBO</h1>
+        </header>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/BatasAdmKecamatan_1.js"></script><script src="layers/Jalan_2.js"></script><script src="layers/KantorKepolisian_3.js"></script>
+        <script src="styles/BatasAdmKecamatan_1_style.js"></script><script src="styles/Jalan_2_style.js"></script><script src="styles/KantorKepolisian_3_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+
+        <!-- Hitung ulang ukuran peta setelah header ada -->
+        <script>
+            map.updateSize();
+        </script>
+
+        <!-- Metric scale bar -->
+        <script>
+            var scaleLineControl = new ol.control.ScaleLine({
+                units: 'metric',
+                bar: false,
+                steps: 2,
+                text: true,
+                minWidth: 100
+            });
+            map.addControl(scaleLineControl);
+        </script>
+
+        <!-- Overview map (peta mini) -->
+        <script>
+            map.addControl(new ol.control.OverviewMap({
+                collapsed: true,
+                layers: [new ol.layer.Tile({
+                    source: new ol.source.XYZ({
+                        url: 'https://{a-d}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+                        attributions: '&copy; OpenStreetMap contributors &copy; CARTO'
+                    })
+                })]
+            }));
+        </script>
+
+        <!-- Koordinat kursor -->
+        <script>
+            map.addControl(new ol.control.MousePosition({
+                coordinateFormat: ol.coordinate.createStringXY(5),
+                projection: 'EPSG:4326',
+                className: 'ol-mouse-position',
+                undefinedHTML: 'Arahkan kursor ke peta'
+            }));
+        </script>
+    </body>
+</html>
